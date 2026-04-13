@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b10" />
+  <title>Koreia · Ágora del movimiento</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- =============== TEMPLATES =============== -->
+
+  <template id="tpl-auth">
+    <main class="auth">
+      <header class="auth__brand">
+        <div class="mark">κ</div>
+        <h1>Koreia</h1>
+        <p class="tagline">Ágora del movimiento — donde el cuerpo habita la palabra.</p>
+      </header>
+
+      <section class="auth__card">
+        <div class="tabs">
+          <button data-tab="login" class="is-active">Ingresar</button>
+          <button data-tab="register">Crear cuenta</button>
+        </div>
+
+        <form id="form-login" class="form">
+          <label>Usuario o correo
+            <input name="username" required autocomplete="username" />
+          </label>
+          <label>Contraseña
+            <input type="password" name="password" required autocomplete="current-password" />
+          </label>
+          <button class="btn btn--primary" type="submit">Entrar al ágora</button>
+          <p class="hint">
+            Demo: <code>admin / admin123</code> · <code>creador / creador123</code> · <code>espectador / user123</code>
+          </p>
+        </form>
+
+        <form id="form-register" class="form is-hidden">
+          <label>Usuario
+            <input name="username" required />
+          </label>
+          <label>Correo
+            <input type="email" name="email" required />
+          </label>
+          <label>Nombre visible
+            <input name="display_name" />
+          </label>
+          <label>Contraseña
+            <input type="password" name="password" required minlength="6" />
+          </label>
+          <label>Rol
+            <select name="role">
+              <option value="user">Espectador (acceso a obras publicadas)</option>
+              <option value="creator">Creador (requiere aprobación)</option>
+            </select>
+          </label>
+          <button class="btn btn--primary" type="submit">Crear cuenta</button>
+        </form>
+      </section>
+
+      <footer class="auth__foot">
+        <small>3 niveles de acceso: admin · creador · espectador</small>
+      </footer>
+    </main>
+  </template>
+
+  <template id="tpl-app">
+    <div class="shell">
+      <header class="top">
+        <div class="brand">
+          <div class="mark">κ</div>
+          <div>
+            <strong>Koreia</strong>
+            <small class="ag-sub">Ágora del movimiento</small>
+          </div>
+        </div>
+        <div class="me">
+          <span class="role-chip" data-role></span>
+          <span data-name></span>
+          <button class="btn btn--ghost" id="btn-logout">Salir</button>
+        </div>
+      </header>
+
+      <nav class="nav">
+        <button data-view="kb">Mapa de danza</button>
+        <button data-view="choreos">Coreografías</button>
+        <button data-view="creator" data-only="creator,admin">Crear</button>
+        <button data-view="generator" data-only="creator,admin">Generador</button>
+        <button data-view="favs" data-only="user">Favoritos</button>
+        <button data-view="admin" data-only="admin">Admin</button>
+      </nav>
+
+      <main class="view" id="view"></main>
+
+      <div class="toast" id="toast" hidden></div>
+    </div>
+  </template>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
