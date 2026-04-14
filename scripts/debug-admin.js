@@ -1,0 +1,24 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--no-sandbox'] });
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
+  const p = await ctx.newPage();
+  p.on('console', m => console.log('[console]', m.type(), m.text()));
+  p.on('pageerror', e => console.log('[pageerror]', e.message));
+  p.on('requestfailed', r => console.log('[reqfail]', r.url(), r.failure().errorText));
+  p.on('response', r => { if (r.url().includes('/api/')) console.log('[api]', r.status(), r.url()); });
+  await p.goto('http://localhost:3000/');
+  await p.waitForSelector('#form-login');
+  await p.fill('#form-login input[name="username"]', 'admin');
+  await p.fill('#form-login input[name="password"]', 'admin123');
+  await p.click('#form-login button[type="submit"]');
+  await p.waitForSelector('.nav');
+  await p.waitForTimeout(300);
+  console.log('nav buttons:', await p.$$eval('.nav button', bs => bs.map(b => b.dataset.view)));
+  await p.click('.nav button[data-view="admin"]');
+  await p.waitForTimeout(1200);
+  console.log('view html length:', (await p.$eval('#view', el => el.innerHTML)).length);
+  console.log('view preview:', (await p.$eval('#view', el => el.innerHTML)).slice(0, 400));
+  console.log('tbody rows:', await p.$$eval('.u-table tbody tr', trs => trs.length));
+  await b.close();
+})().catch(e => { console.error('ERR', e.message); process.exit(1); });

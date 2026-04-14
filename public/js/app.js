@@ -16,9 +16,11 @@ const api = async (path, opts = {}) => {
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const el = (html) => {
-  const d = document.createElement('div');
-  d.innerHTML = html.trim();
-  return d.firstElementChild;
+  // Uso <template> en lugar de <div> para que el parser HTML conserve
+  // fragmentos que son inválidos dentro de un div (por ejemplo <tr>).
+  const t = document.createElement('template');
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild;
 };
 const escapeHtml = (s) =>
   String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
