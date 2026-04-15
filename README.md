@@ -59,9 +59,32 @@ controlado en **tres niveles de usuario**:
     └── js/app.js
 ```
 
-## Ejecutar
+## Ver la aplicación (sin instalar nada en tu máquina)
+
+Koreia ya trae configuración para **GitHub Codespaces**. Puedes abrirla en un
+entorno de desarrollo en la nube con un clic — GitHub levanta la app y te da
+una URL pública para usarla desde tu navegador (o tu celular).
+
+1. Entra a tu repo en GitHub y cambia a la rama `claude/dance-creator-platform-oucnJ`.
+2. Haz clic en el botón verde **`<> Code`** → pestaña **`Codespaces`** → **`Create codespace on claude/dance-creator-platform-oucnJ`**.
+3. Espera ~1 minuto a que GitHub prepare el entorno. Cuando termine, verás VS Code en el navegador.
+4. Automáticamente correrá `npm install` y después `npm start`. Aparecerá una notificación
+   abajo a la derecha con el texto **"Your application running on port 3000 is available"**
+   y un botón **`Open in Browser`**. Haz clic ahí.
+5. Se abre una nueva pestaña con Koreia. Inicia sesión con cualquiera de los
+   usuarios demo (ver tabla más abajo). Esa URL también funciona desde tu móvil.
+
+> Si Codespaces no abre automáticamente el preview: en VS Code del navegador ve a
+> la pestaña `PORTS`, busca el puerto **3000** y haz clic en el ícono del globo 🌐.
+
+## Ejecutar localmente
+
+Si prefieres correrla en tu computadora:
 
 ```bash
+git clone https://github.com/DocPepeSanchez/majodanza.git
+cd majodanza
+git checkout claude/dance-creator-platform-oucnJ
 npm install
 npm start
 # abre http://localhost:3000
